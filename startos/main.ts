@@ -67,13 +67,13 @@ export const main = sdk.setupMain(async ({ effects }) => {
 
   let mounts = sdk.Mounts.of()
     .mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: null,
       mountpoint: '/start-os',
       readonly: false,
     })
     .mountVolume({
-      volumeId: 'fedimintd',
+      volume: sdk.volumes.fedimintd,
       subpath: null,
       mountpoint: '/fedimintd',
       readonly: false,

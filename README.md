@@ -112,11 +112,11 @@ Bound on the `ui-multi` MultiHost over HTTP and not masked. The `main` host that
 
 Install seeds the store and raises two critical tasks: choose the Bitcoin backend, and set the guardian password. The service cannot start until both are done. There is no Bitcoin default that would be right for everyone — one choice needs a node you may not run, the other sends queries to a third party — and a guardian with no password serves its dashboard, including the config-backup download, to anyone who reaches the address.
 
-Both checks are **reactive**: each is raised on any init that finds its field unset, not only on install. A guardian upgrading from a release before 0.12.0 has its password carried over from `password.private` by the migration, so the password task never appears for it.
+Both checks are **reactive**: each is raised on any init that finds its field unset, not only on install. On upgrade, a migrated password from `password.private` satisfies the password task.
 
 Once started, everything else happens in the guardian's own interface: this is where a federation is created or joined, and where the other guardians' details are exchanged. **That setup is a one-time, coordinated ceremony among the guardians** — the package has no part in it and cannot repeat it.
 
-A setup-code version mismatch is distinct from a consensus connectivity failure in an existing federation. The setup check compares the upstream release, not the StartOS wrapper revision; the package cannot bypass it.
+A setup-code version mismatch comes from upstream's new-federation check (see [Getting set up](instructions.md#getting-set-up)). It is distinct from a consensus connectivity failure in an existing federation. The package cannot bypass the check.
 
 ## Actions
 

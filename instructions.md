@@ -1,8 +1,8 @@
-A Fedimint federation is set up by a small group of guardians (typically 3, 5, or 7) who jointly run a Distributed Key Generation (DKG) ceremony at first launch. This package is the **guardian side** of that flow — install it on each guardian's StartOS server, then coordinate the ceremony out of band (a group call works well).
+Coordinate the one-time Distributed Key Generation (DKG) ceremony with your fellow guardians out of band (a group call works well).
 
 ## Documentation
 
-- [Fedimint](https://fedimint.org) — the upstream project home, with guides for guardians, users, and gateway operators.
+- [Fedimint deployment guide](https://github.com/fedimint/fedimint/blob/master/docs/deploying.md) — the upstream federation setup guide.
 
 ## What you get on StartOS
 
@@ -12,22 +12,20 @@ A Fedimint federation is set up by a small group of guardians (typically 3, 5, o
 
 ## Getting set up
 
-Before creating a federation, confirm that every guardian runs the same Fedimint release, including the patch version. Check the version shown in each Guardian Dashboard; StartOS package revision suffixes do not need to match. Setup codes from a different Fedimint release are rejected.
-
 Before the service can start, you must tell it where to get Bitcoin data and set the password that protects the dashboard. After install, StartOS posts two critical tasks:
 
 1. Run the **Bitcoin Configuration** task. Pick either:
    - **Local node (recommended)** — uses the Bitcoin dependency. Install Bitcoin first if you haven't; the guardian will read its cookie automatically. If the guardian's **Bitcoin Connection** check asks you to update Bitcoin, install Bitcoin's update; the guardian starts on its own once it is done.
    - **Esplora** — point at an Esplora API (defaults to `https://mempool.space/api`).
-2. Run the **Set Guardian Password** task. It generates a password and shows it once — copy it somewhere safe before closing the result. (Upgrading from a release before 0.12.0? This task does not appear: your guardian keeps the password you already use.)
+2. Run the **Set Guardian Password** task. It generates a password and shows it once — copy it somewhere safe before closing the result.
 3. Start the service and open the **Guardian Interface**, signing in with that password.
-4. Coordinate with your fellow guardians out of band. One of you will act as the **leader** and the others as **followers**:
-   - **Leader:** choose **Set up Fedimint**, pick a federation name, the number of guardians, and the guardian threshold. The interface will produce a setup code to share with the other guardians.
-   - **Followers:** choose **Join setup** and paste the leader's setup code.
-5. Once every guardian has joined, the leader starts the federation. All guardians' interfaces run the DKG ceremony together; this takes a minute or two. When it finishes, each guardian sees the Guardian Dashboard and the federation is live.
-6. Copy the federation **invite code** from the dashboard and share it with the users who will join your federation.
+4. On each Guardian Interface, choose **Start new Federation** and enter your guardian name. Check the Fedimint versions shown on the setup screens: the major and minor numbers and any vendor suffix (the part after `+`) must match. This package uses the upstream build with no vendor suffix. Patch versions and StartOS package revisions can differ.
+5. Have exactly one guardian select **Set the global config** and choose the federation name and total number of guardians. A group federation needs at least four; the one-guardian option is for testing. Each guardian clicks **Confirm** to generate their setup code.
+6. Share your setup code with every other guardian and use **Add Guardian** to enter each of their codes in your own interface.
+7. Once all codes are entered, each guardian clicks **Confirm** to start DKG. The Guardian Dashboard appears when setup finishes.
+8. Copy the federation **Invite Code** from the dashboard and share it with the users who will join your federation.
 
-> If your guardian needs to reach the other guardians' fedimintd processes over the internet, make sure inbound networking is configured on each StartOS server. Fedimintd will publish its addresses via Iroh and Pkarr by default.
+> Peer connections use Iroh, separately from the Guardian Interface. You do not need to publish the dashboard for other guardians to connect.
 
 ## Using Fedimint Guardian
 
