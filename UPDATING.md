@@ -24,4 +24,4 @@ The `fedimintd` image is built locally from `Dockerfile`, which extends the upst
 
 ## Guardian setup compatibility
 
-New federation setup compares the exact upstream `x.y.z` release in guardian setup codes, including the patch version; StartOS wrapper revisions are not compared. Track patch releases even when upstream describes them as gateway-only and says existing guardians need not upgrade. That guidance does not remove the setup-version check: a guardian on the previous patch cannot create a new federation with guardians on the new patch. Do not bypass the upstream check.
+New federation setup requires matching upstream `major.minor` versions and the same vendor suffix, or no suffix on either build. Patch versions and StartOS wrapper revisions are not compared. Verify `DkgVersion::compatibility_version` on upstream bumps. Do not bypass the check.
